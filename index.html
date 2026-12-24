@@ -1352,7 +1352,7 @@
         FN = (v, w) => v >= 6 ? "Extreme" : v >= 4 ? (w.t == "A" ? "Burst" : "Over") : "Spin",
         finishPoints = (v) => v >= 6 ? 3 : v >= 4 ? 2 : 1,
         rights = (x, y) => [!x.two && x.t != "B" && BEATS[x.t] == y.t && y.t != "B", !y.two && y.t != "B" && BEATS[y.t] == x.t && x.t != "B"],
-        statKeys = ["a", "d", "s"], statLabels = ["Attacco", "Difesa", "Stamina"];
+        statKeys = ["a", "d", "s"], statLabels = ["A", "D", "S"];
       const vals = (b) => [b.a, b.d, b.s];
       const lead = (a, b) => vals(a).filter((v, k) => v > vals(b)[k]).length;
       function verdict(m, o) {
@@ -1572,7 +1572,7 @@
       /* ===== TESTI (modificali qui) ===== */
       const TESTI = { blader:"Vuoi usare una carta Blader?", tocca:"Leggi effetto", si:"SI", no:"NO", conferma:"Conferma", nessuno:"Nessun vantaggio di tipo" };
       const hint = (t) => `<div class="hint">👉 ${t}</div>`;
-      const boxes = (b) => `<span class="tipo">${TE[b.t]}</span><div class="bxs">${statLabels.map((n, k) => `<span class="bx b${k}"><small>${n}</small><b>${vals(b)[k]}</b></span>`).join("")}</div>`;
+      const boxes = (b) => `<span class="tipo">${b.t}</span><div class="bxs">${statLabels.map((n, k) => `<span class="bx b${k}"><small>${n}</small><b>${vals(b)[k]}</b></span>`).join("")}</div>`;
       function decide() {
         const x = G.q[G.n], y = (G.botOrder || G.bot)[G.n], c = G.td.shift(), d = G.bd.shift(), no = [];
         if (c) G.th.push(c);
