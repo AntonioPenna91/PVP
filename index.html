@@ -1421,7 +1421,7 @@
           `<h1><span class="lg"></span>TCG Hirpus Extreme</h1><ul class="in"><li>Ciao Blader, sei fortunato! stai per testare il pvp del Tcg di Hirpus Club di Avellino.</li>
             <li>Il Tcg di Hirpus è un' idea per creare qualcosa di unico e divertente.</li>
             <li>Colleziona, scambia, combatti!</li>
-            <li>Il gioco è in fase di sviluppo, quindi se vuoi puoi contribuire con idee e suggerimenti.</li>
+            <li>Il gioco è in fase di sviluppo, quindi se vuoi puoi contribuire con idee e suggerimenti contatta ToninoX.</li>
             <p class="in"><b>N.B.</b>Testerai le meccaniche del pvp con un Deck Random.</p><button id="hg">📖Come si gioca</button><div class="r"><label>Modalità <select id="md"><option value="1">Partita singola</option><option value="3">Best of Three</option><option value="c">Sei o non sei un vero Blader ?!</option></select></label><label>Ethernal <select id="lv">${opts({1:LV[1],2:LV[2],3:LV[3]})}</select></label><label>Mazzi <select id="dk">${opts(DECKS)}</select></label></div><button class="p" id="go">Iniziamo</button><p class="in" id="mh"></p>`;
         $("#hg").onclick = () => show("guide");
         $("#go").onclick = () => { const m=$("#md").value; startGame($("#dk").value, m=="c"?1:+$("#lv").value, m=="c"?2:(m=="3"?2:1), m=="c"?1:0); };
@@ -1572,7 +1572,7 @@
       /* ===== TESTI (modificali qui) ===== */
       const TESTI = { blader:"Vuoi usare una carta Blader?", tocca:"Leggi effetto", si:"SI", no:"NO", conferma:"Conferma", nessuno:"Nessun vantaggio di tipo" };
       const hint = (t) => `<div class="hint">👉 ${t}</div>`;
-      const boxes = (b) => `<span class="tipo">${b.t}</span><div class="bxs">${statLabels.map((n, k) => `<span class="bx b${k}"><small>${n}</small><b>${vals(b)[k]}</b></span>`).join("")}</div>`;
+      const boxes = (b) => `<span class="tipo">${b.two ? TE[2] : TE[b.t]}</span><div class="bxs">${statLabels.map((n, k) => `<span class="bx b${k}"><small>${n}</small><b>${vals(b)[k]}</b></span>`).join("")}</div>`;
       function decide() {
         const x = G.q[G.n], y = (G.botOrder || G.bot)[G.n], c = G.td.shift(), d = G.bd.shift(), no = [];
         if (c) G.th.push(c);
@@ -2015,12 +2015,12 @@
       const rg = (a, b) => (a > b ? "—" : a == b ? a : `${a}–${b}`);
       function guide() {
         $("#gd").innerHTML = `<button id="gb">← Torna al menu</button><h2>Come si gioca</h2><ol>
-<li><b>Il tuo mazzo</b> 🃏: hai Blade, Ratchet e Bit. Ognuno ha Attacco, Difesa e Stamina.</li>
+<li><b>Il tuo Deck</b> 🃏: hai Blade, Ratchet, Bit  e carte Blader caratterizzati da statistiche ed effetti.</li>
 <li><b>Costruisci 3 Bey</b> ⏱: hai 120 secondi. Per ogni Bey scegli 1 Blade, 1 Ratchet e 1 Bit. In basso vedi i totali che crescono mentre scegli. Se il tempo finisce, il gioco completa a caso.</li>
-<li><b>Il tipo del Bey</b>: la statistica più alta decide il tipo; se la più alta e la più bassa differiscono di 15 punti o meno è <b>Bilanciato</b>. Attacco batte Stamina, Stamina batte Difesa, Difesa batte Attacco.</li>
-<li><b>Vantaggio di tipo</b> ⚡: ricevi <b>+10</b> da assegnare alla statistica che scegli.</li>
-<li><b>Dado D6</b> 🎲: scegli una statistica; il dado e l'eventuale bonus di tipo vengono sommati entrambi lì.</li>
-<li><b>Carte Blader</b> 🌟: ne peschi una a scontro, fino a 3 a partita.</li>
+<li><b>Il tipo del Bey</b>: La statistica più alta decide il tipo. Se tra la più alta e la più bassa ci sono più di 16 punti di differenza, il bey diventa un bey specializzato in Attcco, DIfesa o Stamina altrimenti nel caso la differenza sia minore è <b>Bilanciato</b>. </li>
+<li><b>Vantaggio di tipo</b> ⚡: Attacco batte Stamina, Stamina batte Difesa, Difesa batte Attacco. Ricevi <b>+10</b> da assegnare alla statistica che scegli, i bilanciati non hanno ne vantaggio ne svantaggio.</li>
+<li><b>Dado D6</b> 🎲: scegli una statistica a cui aggiungere l' esito del dato e l'eventuale bonus di tipo.</li>
+<li><b>Carte Blader</b> 🌟: ne peschi una a turno e ne puoi utilizzare una alla volta.</li>
 <li><b>Chi vince lo scontro</b>: si confrontano A, D e S uno per uno. Vince chi ne ha almeno 2 su 3 più alti. Se un numero è uguale si guardano gli altri due. Se sono uguali due numeri decide il terzo. Se è tutto uguale, decide il dado!</li>
 <li><b>Come finisce lo scontro</b> 🏁: il dado del vincitore decide i punti. 1-3 = Spin (1 punto), 4-5 = Over o Burst (2 punti), 6 = Extreme (3 punti). Se hai tutte e 3 le statistiche più alte ottieni +1 al dado.</li>
 <li><b>Partita</b>: vince chi arriva per primo a <b>4 punti</b>.</li>
