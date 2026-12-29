@@ -1663,7 +1663,7 @@
         if (!RL.ref) return launch(x, y);
         const LT = RL.lt * 1000,
           TOL = RL.tol * 1000,
-          TS = 2400,
+          TS = 4000,
           T = [],
           t0 = Date.now(),
           th = [0, 0];
@@ -1717,7 +1717,7 @@
           null,
           `<div class="ref"><div id="rf0">Bladers in posizione</div><div id="rf1">&nbsp;</div><div id="rf2">&nbsp;</div></div><button class="p" id="th">🎲 Lancia</button>`,
         );
-        at(1200, () => say(1, "Tre, due, uno, pronti!"));
+        ["3", "2", "1", "PRONTI"].forEach((t, k) => at(k * 1000, () => say(2, t)));
         for (let k = 0; k < 6; k++) at(TS + (k * LT) / 5, () => say(2, "LANCIO".slice(0, k + 1)));
         $("#th").onclick = () => {
           if (done || th[0]) return;
@@ -1729,7 +1729,7 @@
           chk();
         };
         let bf = Math.random() < FP[G.l];
-        if (bf && Math.random() < 0.5) at(300 + R(1500), () => foul(1, "lancio anticipato"));
+        if (bf && Math.random() < 0.5) at(300 + R(3700), () => foul(1, "lancio anticipato"));
         else if (!bf)
           at(TS + Math.min(300, LT / 3) + R(Math.max(50, LT + TOL - Math.min(300, LT / 3) - 100)), () => {
             th[1] = 1;
